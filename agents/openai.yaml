@@ -1,0 +1,7 @@
+interface:
+  display_name: "个人说明书采访"
+  short_description: "用开放访谈生成 AI 可读取的个人说明书"
+  brand_color: "#002FA7"
+  default_prompt: "Use $personal-manual-interview to interview me and create a personal manual that helps AI understand me."
+policy:
+  allow_implicit_invocation: true
