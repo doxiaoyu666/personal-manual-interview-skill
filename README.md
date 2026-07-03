@@ -1,42 +1,253 @@
-# Personal Manual Interview Skill
+# Personal Manual Interview Skill · 个人说明书采访
 
-This Codex skill runs a staged interview that helps turn personal history, judgment, taste, life preferences, and AI collaboration boundaries into an AI-readable personal manual.
+![Skill](https://img.shields.io/badge/Skill-Agent-111111?style=flat-square)
+![Codex](https://img.shields.io/badge/Codex-Supported-222222?style=flat-square)
+![Language](https://img.shields.io/badge/Language-中文-0A7CFF?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-It is designed for people who want AI agents to understand them better before writing, planning, deciding, or collaborating.
+一个面向中文用户的 AI 访谈 Skill，用来把你的经历、判断力、品味、生活偏好和 AI 协作边界，整理成一份 **AI 可以读取的个人说明书**。
 
-## What It Does
+它解决的问题很简单：
 
-- Interviews one question at a time.
-- Starts from concrete life experience instead of abstract personality labels.
-- Supports existing-material mode: if the user already has notes or a knowledge base, the agent summarizes first and asks for calibration.
-- Uses Ikigai and life-balance dimensions as extraction frameworks.
-- Produces a structured personal manual for future AI context.
+> 每次和 AI 交流，它都像失忆一样，不知道你是谁、经历过什么、怎么判断、喜欢什么、不适合什么。  
+> 所以你需要先把自己“数字化”成一份长期上下文，让不同 Agent 在开始任务前都能理解你。
 
-## Install
+这个 Skill 不做人格测试，也不是玄学分析。它更像一个温和但具体的 life coach：通过分阶段访谈，从真实经历里提炼稳定线索，最后生成一份可复用的个人说明书。
 
-Use Codex skill installer with this GitHub repository:
+## 30 秒开始
 
 ```bash
 redskill install doxiaoyu666/personal-manual-interview-skill
 ```
 
-Or install from the GitHub URL if your environment supports repository-based skill installation.
-
-## Usage
-
-Ask Codex:
+安装后直接对 Agent 说：
 
 ```text
-Use $personal-manual-interview to interview me and create a personal manual that helps AI understand me.
+用 personal-manual-interview 采访我，帮我整理一份让 AI 更懂我的个人说明书。
 ```
 
-For a public copyable prompt, see `references/public-prompt.md`.
+也可以试这些请求：
 
-## Files
+```text
+我想让 AI 更懂我，帮我做一次个人说明书访谈。
+```
 
-- `SKILL.md`: core skill instructions
-- `references/interview-flow.md`: staged interview flow
-- `references/output-template.md`: final personal manual template
-- `references/public-prompt.md`: copyable public prompt version
-- `references/advanced-founder-version.md`: optional founder / creator extension
-- `agents/openai.yaml`: UI metadata
+```text
+我已经有一些个人经历资料，请先基于这些资料总结“我是谁”，再问我问题。
+```
+
+```text
+帮我生成一份可以放进 AI 知识库的个人说明书。
+```
+
+```text
+给我一份可以发给读者复制使用的“让 AI 更懂你”公开 Prompt。
+```
+
+## 它能做什么
+
+- **一题一题采访**：不会一次甩给你一堆问卷。
+- **先总结，再校准**：如果你已经有个人资料、知识库或访谈记录，AI 会先读资料提炼草稿，不会让你从零自我介绍。
+- **从具体经历提炼判断力**：不直接问“你的使命是什么”，而是从真实选择、卡点、舒服/不舒服的场景里提炼。
+- **结合 Ikigai**：提炼你热爱的、擅长的、被别人需要的、可能获得报酬或认可的部分。
+- **结合人生 8 大平衡面**：家庭和朋友、爱情、乐趣消遣、健康、金钱、个人成长、生活环境、职业生涯。
+- **沉淀 AI 协作规则**：让未来 Agent 知道什么建议适合你，什么路径不该默认推荐给你。
+- **输出个人说明书**：可以放进知识库、项目上下文、Agent 长期记忆或创作系统里。
+
+## 适合 / 不适合
+
+**适合：**
+
+- 想让 AI 更懂你，而不是每次重新解释背景。
+- 想搭建个人知识库、个人说明书、AI 长期上下文。
+- 想把自己的经历、判断力、品味和边界沉淀下来。
+- 做内容、IP、自由职业、一人公司、独立产品，希望 AI 更贴近你的表达和决策。
+- 想做一次 life coach 式自我访谈，但不想回答抽象大词。
+
+**不适合：**
+
+- 想要星座、MBTI、人格标签或心理诊断。
+- 想让 AI 直接替你决定人生方向。
+- 只想要一个 5 分钟快速测试结果。
+- 不愿意提供任何经历、选择或生活场景。
+
+## 两种入口模式
+
+### 1. 已有资料模式（推荐）
+
+如果你已经有个人资料、旧访谈、知识库、简历、内容作品、语音转写或过往笔记，Skill 会先读取资料，提炼一版：
+
+```text
+我先基于已有资料，给你提炼一版“你是谁”的草稿：
+
+- 当前身份
+- 关键经历
+- 当前阶段
+- 反复出现的表达
+- 可能的判断方式
+
+这版里面，哪里像你？哪里不准？还缺哪一块？
+```
+
+这比直接问“请介绍你自己”更适合已经有积累的人。
+
+### 2. 空白访谈模式
+
+如果你没有任何资料，Skill 会从具体问题开始，一次只问一个问题。你可以口语化回答，也可以随时说“跳过”。
+
+## 访谈阶段
+
+| 阶段 | 目标 |
+|---|---|
+| 1. 你是谁 | 提炼身份、经历、当前状态，不写成简历 |
+| 2. 你在意什么 | 从舒服/不舒服的场景里识别价值和边界 |
+| 3. 你擅长什么 | 从真实任务里提炼能力，而不是自夸 |
+| 4. 你有能量的事 | 对应 Ikigai：热爱、擅长、被需要、外部认可 |
+| 5. 你想过什么样的生活 | 覆盖人生 8 大平衡面，让 AI 知道要保护什么 |
+| 6. 你怎么判断事情 | 提炼决策标准、警惕信号和不适合路径 |
+| 7. 你的独特品味 | 让 AI 理解你的表达、审美、产品、生活和协作偏好 |
+
+每个阶段结束后，Agent 会做小结：
+
+```text
+阶段 X 小结
+我听到的稳定线索：
+你的高信号原话：
+可以写入个人说明书的内容：
+还值得继续追问的地方：
+```
+
+## 最终输出
+
+访谈完成后，Skill 不会直接生成终稿，而是先问：
+
+```text
+我现在可以先帮你整理一版个人说明书草稿吗？
+```
+
+确认后，会生成包含这些模块的个人说明书：
+
+- AI 快速读取区
+- 我是谁
+- 关键经历
+- 我的 Ikigai
+- 我的人生 8 大平衡面
+- 我在意什么
+- 我擅长什么
+- 我适合什么 / 不适合什么
+- 我的判断标准
+- 我的表达方式
+- 我的独特品味和偏好边界
+- AI 和我协作时必须遵守的规则
+- 仍需继续采访的问题
+- 不确定或需要确认的判断
+
+## 使用流程
+
+1. **触发 Skill**：告诉 Agent 你想做个人说明书访谈。
+2. **选择入口**：有资料就先总结，没有资料就直接访谈。
+3. **阶段采访**：每次只问一个问题，必要时追问一个具体例子。
+4. **阶段小结**：每个阶段先沉淀稳定线索和原话。
+5. **确认生成**：你确认后再生成个人说明书草稿。
+6. **二轮修订**：你指出“哪里像 / 哪里不准 / 哪里缺”，继续补访谈。
+7. **长期复用**：把最终版放进 AI 知识库、Agent 记忆、项目上下文或内容创作系统。
+
+## 公开 Prompt
+
+如果你不想安装 Skill，只想把它作为资料发给读者，可以直接使用：
+
+[`references/public-prompt.md`](./references/public-prompt.md)
+
+它是一份可复制的完整 Prompt，适合放到公众号、网站、知识库或资料包里。
+
+## 进阶版本
+
+默认版本面向大众，不强行问产品、客户、收入或商业模式。
+
+如果你是创作者、自由职业者、独立开发者、咨询顾问、一人公司，可以使用进阶版本：
+
+[`references/advanced-founder-version.md`](./references/advanced-founder-version.md)
+
+进阶版会额外覆盖：
+
+- 产品或服务
+- 受众和用户
+- 信任来源
+- 内容定位
+- 商业化边界
+- 适合 / 不适合的商业模式
+
+## 目录结构
+
+```text
+personal-manual-interview-skill/
+├── SKILL.md                         # Skill 主说明：触发、原则、运行方式
+├── README.md                        # 中文使用说明
+├── agents/
+│   └── openai.yaml                  # Codex UI 元数据
+└── references/
+    ├── interview-flow.md            # 默认 7 阶段访谈流程
+    ├── output-template.md           # 最终个人说明书模板
+    ├── public-prompt.md             # 可公开复制的 Prompt
+    └── advanced-founder-version.md  # 创作者 / 一人公司进阶访谈版本
+```
+
+## 示例请求
+
+```text
+用 personal-manual-interview 采访我。我的目标是生成一份以后给 AI 读取的个人说明书。
+```
+
+```text
+我有一批过往笔记和文章，请你先读这些资料，帮我总结一版“我是谁”，再开始访谈。
+```
+
+```text
+不要问太抽象的问题。每次只问一个问题，如果我答得很散，你帮我提炼线索。
+```
+
+```text
+我是自由职业者，想做进阶版个人说明书，里面要包含我的商业边界和内容定位。
+```
+
+```text
+请基于这次访谈，最后输出一份可以放进 AI 知识库的 Markdown 个人说明书。
+```
+
+## 设计原则
+
+1. **AI 不是替代你，而是放大你**：前提是它要理解你的经历、判断力和偏好。
+2. **先从经历出发，再提炼模型**：不要一上来问使命、价值观、人生意义。
+3. **用户讲故事，AI 提炼模式**：用户不需要擅长总结自己。
+4. **保留原话**：高信号表达比通用总结更有价值。
+5. **不做心理诊断**：只整理可验证的经历、偏好、边界和协作规则。
+6. **不默认商业化**：大众版不强行问产品、客户、收入；需要时再进入进阶版。
+
+## Roadmap
+
+- 增加更多真实示例输出。
+- 补充“个人说明书 v1 / v2 / v3”迭代模板。
+- 增加“内容创作者版”“职场协作版”“伴侣/家庭沟通版”等分支。
+- 增加从 Markdown 知识库自动提炼初稿的推荐文件结构。
+- 增加适合公众号领取资料的简化版 Prompt。
+
+## FAQ
+
+**这个和普通自我介绍有什么区别？**  
+普通自我介绍通常是给人看的，容易写成履历。个人说明书是给 AI 用的，它更重视你的判断标准、偏好边界、协作规则和不适合路径。
+
+**一定要回答所有问题吗？**  
+不用。你可以跳过。Skill 的原则是从足够多的真实线索里提炼，不是完成问卷。
+
+**它会替我做人生决策吗？**  
+不会。它只帮助 AI 理解你，让 AI 给建议时更贴合你的背景、约束和偏好。
+
+**没有个人资料可以用吗？**  
+可以。走空白访谈模式，从具体经历慢慢问。
+
+**有知识库的人怎么用？**  
+把已有资料路径或文档交给 Agent，让它先提炼“你是谁”的草稿，再让你校准。
+
+## License
+
+MIT

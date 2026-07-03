@@ -1,46 +1,81 @@
 ---
 name: personal-manual-interview
-description: Use when the user wants AI to understand them better, create a personal manual, run a life-coach-style self interview, build personal context for agents, generate an AI-readable self knowledge base, or mentions AI 更懂你、个人说明书、life coach 访谈、Ikigai、人生 8 大平衡面、AI 协作边界. Produces a structured personal manual through one-question-at-a-time open interviews.
+description: 面向中文用户的个人说明书采访 Skill。用于让 AI 更懂用户、生成 AI 可读取的个人说明书、个人知识库、长期上下文、AI 协作规则、life coach 式自我访谈；当用户提到“AI 更懂我”“个人说明书”“个人知识库”“自我访谈”“Ikigai”“人生 8 大平衡面”“AI 协作边界”“让 Agent 了解我”时使用。支持先读已有资料再总结校准，也支持空白一题一题访谈。
 ---
 
-# Personal Manual Interview
+# 个人说明书采访
 
-## Purpose
+## 这个 Skill 做什么
 
-Run a staged interview that helps a user turn lived experience into an AI-readable personal manual. The goal is not personality typing, business coaching, or a vague coaching conversation. The goal is to help future AI agents understand who the user is, how they judge, what their distinctive taste is, what life balance they want, and what collaboration preferences AI should respect.
+运行一套分阶段、中文语境友好的个人访谈，把用户的经历、判断力、独特品味、生活偏好和 AI 协作边界整理成一份 **AI 可以读取的个人说明书**。
 
-When the user already has existing personal notes, a knowledge base, prior interview material, or asks to run this inside an existing workspace, do not begin by asking them to introduce themselves. First read the available personal material, draft a concise identity summary, then ask the user to correct or add to it. Use direct self-introduction questions only when there is no prior material.
+目标不是人格测试、心理诊断、商业咨询，也不是泛泛的 coaching 聊天。目标是让未来的 AI Agent 在写作、规划、决策、产品、内容或协作前，先理解：
 
-Use this skill when the user asks for:
+- 用户是谁
+- 用户经历过什么
+- 用户怎么判断事情
+- 用户有什么独特品味和偏好
+- 用户想保护什么样的生活状态
+- 哪些建议、机会、工作方式并不适合用户
+- AI 和用户协作时必须遵守什么规则
 
-- 让 AI 更懂我 / 让 AI 更了解我
-- 个人说明书 / 个人知识库 / AI 可读取的自我介绍
-- life coach 式访谈 / 自我访谈 / 个人访谈录
+## 何时使用
+
+用户出现以下需求时使用：
+
+- 让 AI 更懂我 / 更了解我
+- 做一份个人说明书 / 个人知识库 / AI 可读取的自我介绍
+- 做 life coach 式自我访谈 / 个人访谈录
 - 用 Ikigai 或人生 8 大平衡面梳理自己
-- 给 Agent 的长期上下文、协作边界或风格说明
+- 给 Agent 准备长期上下文、协作边界、风格说明
+- 把过往经历、判断力、品味和生活偏好沉淀成可复用资产
 
-## Core Principles
+## 核心原则
 
-1. Ask one question at a time.
-2. Ask open questions, not A/B choices.
-3. Follow the staged interview flow in `references/interview-flow.md`; do not improvise broad abstract questions.
-4. Start from concrete lived events, not abstract models.
-5. If source material exists, summarize first and let the user calibrate instead of asking them to summarize themselves from scratch.
-6. Do not ask hard abstract questions first, such as “你的使命是什么” or “你的核心价值观是什么”.
-7. The user tells stories; the AI extracts patterns.
-8. Preserve high-signal original wording.
-9. Summarize after each stage before moving on.
-10. Ask for confirmation before generating the final manual.
-11. Do not default to products, customers, revenue, or conversion paths unless the user explicitly asks for the founder/creator version.
-12. Do not diagnose, label, or over-claim psychological truth.
+1. 每次只问一个问题。
+2. 问开放问题，不做 A/B 选择题。
+3. 优先从具体经历、场景和选择进入，不要一上来问抽象大词。
+4. 如果用户已有个人资料、知识库、访谈记录或笔记，先读资料并提炼草稿，再让用户校准；不要让用户从零自我介绍。
+5. 不要先问“你的使命是什么”“你的核心价值观是什么”这类难回答问题。
+6. 用户负责讲故事，AI 负责提炼模式。
+7. 保留用户的高信号原话，不要改成通用 AI 腔。
+8. 每个阶段结束后先小结，再进入下一阶段。
+9. 生成最终个人说明书前，必须先问用户是否确认生成。
+10. 默认不要问产品、客户、收入、成交路径；只有用户明确要创作者 / 一人公司 / 商业版时，才进入进阶模式。
+11. 不做心理诊断，不贴无法验证的标签，不过度宣称“你就是怎样的人”。
 
-## Interview Modes
+## 两种入口模式
 
-### Public Mode: Personal Manual
+### 已有资料模式（优先）
 
-Default mode. Suitable for general users.
+当用户已经有个人资料、旧访谈、知识库、简历、文章、语音转写、过往笔记，或在现有工作区里运行本 Skill 时，先走这个模式。
 
-Interview stages:
+```text
+读取可用的个人资料 / 过往访谈 / 知识库文档
+→ 提炼一版“你是谁”的身份草稿
+→ 问用户：“这版哪里像你？哪里不准？还缺哪一块？”
+→ 把用户校准内容作为阶段 1 的证据
+```
+
+不要在已有资料模式里直接问：
+
+```text
+如果向一个刚认识你的人介绍自己，你会怎么说？
+```
+
+这个问题只适合没有资料的空白访谈。
+
+### 空白访谈模式
+
+当用户没有任何资料时，从 `references/interview-flow.md` 的阶段 1 开始，一题一题问。
+
+## 访谈模式
+
+### 默认模式：大众个人说明书
+
+适合普通用户，默认使用。
+
+访谈阶段：
 
 1. 你是谁
 2. 你在意什么
@@ -50,88 +85,139 @@ Interview stages:
 6. 你怎么判断事情
 7. 你的独特品味，以及 AI 怎么理解你的偏好
 
-Read `references/interview-flow.md` when running the interview.
-Read `references/output-template.md` when producing the final manual.
-Read `references/public-prompt.md` when the user asks for a copyable prompt or lead magnet.
+运行访谈时读取：`references/interview-flow.md`
 
-### Advanced Mode: Founder / Creator Manual
+生成最终说明书时读取：`references/output-template.md`
 
-Use only when the user explicitly says they are a founder, creator, consultant, freelancer, one-person company, or wants business/IP knowledge base depth.
+用户要公开可复制 Prompt 或公众号领取资料时读取：`references/public-prompt.md`
 
-Adds:
+### 进阶模式：创作者 / 一人公司说明书
 
-- products or offers
-- audience and users
-- trust sources
-- content positioning
-- monetization boundaries
-- business model fit
+只有当用户明确说自己是创作者、自由职业者、独立开发者、咨询顾问、一人公司，或明确想要商业 / IP / 产品深度时，才使用。
 
-Read `references/advanced-founder-version.md` for this mode.
+额外覆盖：
 
-## Default Interview Loop
+- 产品或服务
+- 受众和用户
+- 信任来源
+- 内容定位
+- 商业化边界
+- 适合 / 不适合的商业模式
 
-Before asking Stage 1 questions, choose the entry mode:
+读取：`references/advanced-founder-version.md`
+
+## 默认执行流程
+
+### Step 1 · 判断入口
+
+先判断用户是否已有资料。
+
+如果有资料：
 
 ```text
-Existing-material mode:
-Read available personal notes / prior interviews / knowledge-base documents
-→ draft a short identity summary
-→ ask the user: “这版哪里像你？哪里不准？还缺哪一块？”
-→ use corrections as Stage 1 evidence
-
-Blank-page mode:
-Ask Stage 1 questions directly.
+我会先基于你已有的资料，提炼一版“你是谁”的草稿。
+你不用重新介绍自己，只需要告诉我哪里像你、哪里不准、哪里缺失。
 ```
 
-Use this loop inside each stage:
+如果没有资料：
 
 ```text
-Ask 1 stage question from references/interview-flow.md
-→ user answers
-→ ask 1 follow-up from that question's follow-up list
-→ continue stage questions until the stage has enough evidence
-→ summarize the stage
-→ move to the next stage
+我会通过几个阶段采访你，最后整理成一份 AI 可以读取的个人说明书。
+每次我只问一个问题，如果某题不好答，你可以说“跳过”。
 ```
 
-If a user says the question is too broad, replace it with a more concrete stage question. Do not defend the question.
+### Step 2 · 按阶段采访
 
-Useful follow-up shapes:
+在每个阶段使用这个循环：
 
 ```text
-最近一次……是在什么情况下？
+问 1 个阶段问题
+→ 用户回答
+→ 追问 1 个具体延伸问题
+→ 收集足够证据后做阶段小结
+→ 进入下一阶段
+```
+
+如果用户说问题太宽泛、听不懂、不知道怎么答：
+
+- 不要解释或辩解。
+- 立刻换成更具体的问题。
+- 优先问“最近一次”“具体发生了什么”“当时哪里让你舒服/不舒服”。
+
+可用追问形状：
+
+```text
+最近一次是在什么情况下？
 当时具体发生了什么？
-你那一刻身体或情绪上有什么反应？
+你最在意的是哪个细节？
 这件事后来让你意识到什么？
 如果回头看，这件事说明你在意什么？
-下次遇到类似情况，你希望自己怎么处理得更轻松一点？
+如果下次再遇到类似情况，你希望 AI 怎么提醒你？
 ```
 
-## Round Summary Format
+### Step 3 · 阶段小结
 
-After each small round, summarize in this format:
+每个阶段结束后，用这个格式：
 
 ```text
+阶段 X 小结
+
 我听到的稳定线索：
+- ...
+
 你的高信号原话：
-还值得继续追问的地方：
+- “...”
+
 可以写入个人说明书的内容：
-下一题：
+- ...
+
+还值得继续追问的地方：
+- ...
 ```
 
-## Final Output Rule
+### Step 4 · 生成前确认
 
-When enough information has been gathered, ask:
+信息足够后，必须先问：
 
 ```text
 我现在可以先帮你整理一版个人说明书草稿吗？
 ```
 
-Only generate the final manual after the user confirms. Use `references/output-template.md`.
+只有用户确认后，才能使用 `references/output-template.md` 生成最终草稿。
 
-## If The User Wants A Skill Or Prompt Artifact
+## 不要做什么
 
-If the user wants a public lead magnet or copyable prompt, use `references/public-prompt.md`.
+- 不要一次列出几十个问题让用户填。
+- 不要上来就问“你的使命 / 愿景 / 核心价值观”。
+- 不要把用户答案改写成空泛鸡汤。
+- 不要把用户包装成商业 IP，除非用户明确需要。
+- 不要把用户的个别经历过度推断成心理结论。
+- 不要默认 AI 要“替代用户”；更准确的表达是：AI 理解用户后，放大用户的判断力、品味和经验。
 
-If the user wants to turn this into an installed Codex skill, keep this skill concise and place reusable long-form material in `references/`.
+## 资源文件导览
+
+```text
+references/interview-flow.md
+默认大众版 7 阶段访谈流程。运行访谈时读取。
+
+references/output-template.md
+最终个人说明书模板。只有用户确认生成后读取。
+
+references/public-prompt.md
+可公开复制的 Prompt。用户要发公众号、网站、资料包时读取。
+
+references/advanced-founder-version.md
+创作者 / 自由职业者 / 一人公司进阶版。只有用户明确要求商业或 IP 深度时读取。
+```
+
+## 输出原则
+
+最终个人说明书应该：
+
+- 顶部有 AI 快速读取区。
+- 明确区分稳定结论和不确定判断。
+- 保留用户原话。
+- 能被未来 Agent 直接复用。
+- 包含“AI 给建议前必须先检查什么”。
+- 包含“不适合用户的路径和提醒信号”。
+
