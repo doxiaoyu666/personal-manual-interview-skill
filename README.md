@@ -17,7 +17,7 @@ It is designed for people who want AI agents to understand them better before wr
 Use Codex skill installer with this GitHub repository:
 
 ```bash
-redskill install op7418/personal-manual-interview-skill
+redskill install doxiaoyu666/personal-manual-interview-skill
 ```
 
 Or install from the GitHub URL if your environment supports repository-based skill installation.
